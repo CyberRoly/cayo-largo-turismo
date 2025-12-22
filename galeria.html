@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Fotográfica | Paraíso Cayo Largo</title>
+    <meta name="description" content="Galería de fotos de Cayo Largo del Sur: playas, vida marina, tours y experiencias. Descubre la belleza de nuestro paraíso.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos adicionales para galería */
+        .tour-includes {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        .tour-includes li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .tour-includes i {
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+        .faq-section {
+            background: #f8f9fa;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+        }
+        .faq-item h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0.5rem 0;
+            color: #555;
+        }
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva-pago.html">Reservar</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero de Galería -->
+    <section class="hero" style="height: 60vh; background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('assets/images/galeria-hero.jpg');">
+        <div class="hero-content container">
+            <h1>Nuestra Galería</h1>
+            <p>Capturamos la magia de Cayo Largo para que la lleves contigo</p>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery-page container">
+        <h2 class="section-title">Explora Nuestro Paraíso</h2>
+        
+        <!-- Filtros -->
+        <div class="gallery-filter">
+            <span>Filtrar por:</span>
+            <select id="galleryFilter">
+                <option value="all">Todas las Categorías</option>
+                <option value="playas">Playas</option>
+                <option value="fauna">Vida Marina</option>
+                <option value="tours">Tours</option>
+                <option value="paisajes">Paisajes</option>
+                <option value="atardeceres">Atardeceres</option>
+            </select>
+        </div>
+
+        <!-- Grid de Galería -->
+        <div class="gallery-container">
+            <!-- Imagen 1 -->
+            <div class="gallery-item" data-category="playas">
+                <img src="assets/images/galeria/playa1.jpg" alt="Playa Sirena, Cayo Largo">
+                <div class="gallery-overlay">
+                    <h3>Playa Sirena</h3>
+                    <p>Arena blanca y aguas cristalinas</p>
+                </div>
+            </div>
+
+            <!-- Imagen 2 -->
+            <div class="gallery-item" data-category="fauna">
+                <img src="assets/images/galeria/tortuga.jpg" alt="Tortugas marinas">
+                <div class="gallery-overlay">
+                    <h3>Tortugas Marinas</h3>
+                    <p>Protegidas en su hábitat natural</p>
+                </div>
+            </div>
+
+            <!-- Imagen 3 -->
+            <div class="gallery-item tall" data-category="paisajes">
+                <img src="assets/images/galeria/palmeras.jpg" alt="Palmeras al atardecer">
+                <div class="gallery-overlay">
+                    <h3>Paraíso Tropical</h3>
+                    <p>Palmeras y aguas turquesas</p>
+                </div>
+            </div>
+
+            <!-- Imagen 4 -->
+            <div class="gallery-item" data-category="tours">
+                <img src="assets/images/galeria/snorkel.jpg" alt="Snorkeling">
+                <div class="gallery-overlay">
+                    <h3>Snorkeling</h3>
+                    <p>Explorando arrecifes de coral</p>
+                </div>
+            </div>
+
+            <!-- Imagen 5 -->
+            <div class="gallery-item wide" data-category="atardeceres">
+                <img src="assets/images/galeria/sunset.jpg" alt="Atardecer en catamarán">
+                <div class="gallery-overlay">
+                    <h3>Atardecer Mágico</h3>
+                    <p>Desde nuestro catamarán</p>
+                </div>
+            </div>
+
+            <!-- Imagen 6 -->
+            <div class="gallery-item" data-category="playas">
+                <img src="assets/images/galeria/playa2.jpg" alt="Playa Paraíso">
+                <div class="gallery-overlay">
+                    <h3>Playa Paraíso</h3>
+                    <p>Nombre que lo dice todo</p>
+                </div>
+            </div>
+
+            <!-- Imagen 7 -->
+            <div class="gallery-item" data-category="fauna">
+                <img src="assets/images/galeria/peces.jpg" alt="Peces tropicales">
+                <div class="gallery-overlay">
+                    <h3>Peces Tropicales</h3>
+                    <p>Biodiversidad submarina</p>
+                </div>
+            </div>
+
+            <!-- Imagen 8 -->
+            <div class="gallery-item" data-category="tours">
+                <img src="assets/images/galeria/catamaran.jpg" alt="Catamarán">
+                <div class="gallery-overlay">
+                    <h3>Navegando</h3>
+                    <p>A bordo de nuestro catamarán</p>
+                </div>
+            </div>
+
+            <!-- Imagen 9 -->
+            <div class="gallery-item" data-category="paisajes">
+                <img src="assets/images/galeria/manglar.jpg" alt="Manglares">
+                <div class="gallery-overlay">
+                    <h3>Ecosistema de Manglar</h3>
+                    <p>Hábitat protegido</p>
+                </div>
+            </div>
+
+            <!-- Imagen 10 -->
+            <div class="gallery-item tall" data-category="atardeceres">
+                <img src="assets/images/galeria/sunset2.jpg" alt="Atardecer en la playa">
+                <div class="gallery-overlay">
+                    <h3>Despedida del Día</h3>
+                    <p>Los colores del Caribe</p>
+                </div>
+            </div>
+
+            <!-- Imagen 11 -->
+            <div class="gallery-item" data-category="tours">
+                <img src="assets/images/galeria/buceo.jpg" alt="Buceo">
+                <div class="gallery-overlay">
+                    <h3>Buceo Profesional</h3>
+                    <p>Explorando naufragios</p>
+                </div>
+            </div>
+
+            <!-- Imagen 12 -->
+            <div class="gallery-item wide" data-category="playas">
+                <img src="assets/images/galeria/playa3.jpg" alt="Playa Lindamar">
+                <div class="gallery-overlay">
+                    <h3>Playa Lindamar</h3>
+                    <p>Ideal para familias</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Videos -->
+        <div class="video-section" style="margin-top: 5rem;">
+            <h2 class="section-title">Videos de Nuestras Experiencias</h2>
+            <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div class="video-item">
+                    <div class="video-placeholder" style="background: #2c3e50; height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 style="margin-top: 1rem;">Tour de Snorkeling</h3>
+                    <p>Mira lo que verás bajo el agua</p>
+                </div>
+                <div class="video-item">
+                    <div class="video-placeholder" style="background: #3498db; height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 style="margin-top: 1rem;">Atardecer en Catamarán</h3>
+                    <p>La experiencia más romántica</p>
+                </div>
+                <div class="video-item">
+                    <div class="video-placeholder" style="background: #2ecc71; height: 200px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3 style="margin-top: 1rem;">Playas Vírgenes</h3>
+                    <p>Descubre nuestras joyas escondidas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para imágenes -->
+    <div class="gallery-modal" id="imageModal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div id="modalCaption" style="color: white; text-align: center; padding: 1rem;"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reservar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Lightbox para galería
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeModal = document.querySelector('.close-modal');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const title = item.querySelector('h3').textContent;
+                const desc = item.querySelector('p').textContent;
+                
+                modalImage.src = img.src;
+                modalImage.alt = img.alt;
+                modalCaption.innerHTML = `<h3>${title}</h3><p>${desc}</p>`;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Videos interactivos
+        document.querySelectorAll('.video-placeholder').forEach(video => {
+            video.addEventListener('click', () => {
+                alert('En una implementación real, aquí se abriría un video. ¡Pronto tendremos esta funcionalidad!');
+            });
+        });
+    </script>
+</body>
+</html>

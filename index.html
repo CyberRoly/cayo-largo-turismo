@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraíso Turismo - Cayo Largo del Sur | Inicio</title>
+    <meta name="description" content="Descubre Cayo Largo del Sur con los mejores tours y experiencias turísticas. Playas vírgenes, snorkeling y aventuras inolvidables.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva-pago.html">Reservar</a></li>
+                <li><a href="confirmacion.html">Confirmación</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Tu Aventura en el Paraíso Comienza Aquí</h1>
+            <p>Descubre las playas más espectaculares, la vida marina más vibrante y experiencias únicas en Cayo Largo del Sur, Cuba</p>
+            <a href="reserva-pago.html" class="btn">Reservar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Sección Informativa -->
+    <section class="info-section container">
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Seguridad Garantizada</h3>
+                <p>Guías certificados y equipos de primera calidad para tu tranquilidad.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-star"></i>
+                <h3>Experiencias Únicas</h3>
+                <p>Acceso exclusivo a lugares que solo los locales conocen.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Atención Personalizada</h3>
+                <p>Grupos pequeños y atención dedicada para cada cliente.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-tags"></i>
+                <h3>Mejor Precio Garantizado</h3>
+                <p>Calidad premium a precios competitivos sin sorpresas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Destacados -->
+    <section class="tours-page container">
+        <h2 class="section-title">Tours Destacados</h2>
+        <div class="tours-grid">
+            <!-- Tour 1 -->
+            <div class="tour-detail" data-category="aventura">
+                <div class="tour-header" style="background-image: url('assets/images/tour-snorkel.jpg');">
+                    <span class="tour-badge">Más Popular</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Snorkeling en Arrecifes de Coral</h3>
+                    <p>Explora el mundo submarino con nuestro tour guiado de snorkeling.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 4 horas</span>
+                        <span><i class="fas fa-users"></i> Grupos de 8</span>
+                        <span><i class="fas fa-swimmer"></i> Todos niveles</span>
+                    </div>
+                    <div class="tour-footer">
+                        <div class="price">$75 USD</div>
+                        <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Tour 2 -->
+            <div class="tour-detail" data-category="playa">
+                <div class="tour-header" style="background-image: url('assets/images/tour-playas.jpg');">
+                    <span class="tour-badge">Exclusivo</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Tour de Playas Vírgenes</h3>
+                    <p>Descubre las playas más exclusivas y solitarias del cayo.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 6-8 horas</span>
+                        <span><i class="fas fa-users"></i> Privado</span>
+                        <span><i class="fas fa-utensils"></i> Almuerzo incluido</span>
+                    </div>
+                    <div class="tour-footer">
+                        <div class="price">$120 USD</div>
+                        <a href="reserva-pago.html?tour=playas" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Tour 3 -->
+            <div class="tour-detail" data-category="mar">
+                <div class="tour-header" style="background-image: url('assets/images/tour-catamaran.jpg');">
+                    <span class="tour-badge">Romántico</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Puesta de Sol en Catamarán</h3>
+                    <p>Navega al atardecer mientras disfrutas de champagne y canapés.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 3 horas</span>
+                        <span><i class="fas fa-users"></i> 10 personas max</span>
+                        <span><i class="fas fa-wine-glass-alt"></i> Bebidas incluidas</span>
+                    </div>
+                    <div class="tour-footer">
+                        <div class="price">$95 USD</div>
+                        <a href="reserva-pago.html?tour=catamaran" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="tours.html" class="btn">Ver Todos los Tours</a>
+        </div>
+    </section>
+
+    <!-- CTA de Reservas -->
+    <section style="background: linear-gradient(135deg, #3498db, #2980b9); color: white; padding: 5rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">¿Listo para tu Aventura?</h2>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">Reserva ahora y asegura tu lugar en nuestras experiencias exclusivas</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="reserva-pago.html" class="btn" style="background: white; color: #3498db;">
+                    <i class="fas fa-calendar-alt"></i> Reservar Tour
+                </a>
+                <a href="tours.html" class="btn" style="background: transparent; border: 2px solid white;">
+                    <i class="fas fa-eye"></i> Ver Todos los Tours
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reservar</a></li>
+                        <li><a href="confirmacion.html">Confirmación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones flotantes -->
+    <a href="https://wa.me/531234567890?text=Hola,%20quiero%20información%20sobre%20tours%20en%20Cayo%20Largo" 
+       class="whatsapp-float" 
+       target="_blank"
+       style="position: fixed; bottom: 80px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); z-index: 1000;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="reserva-pago.html" 
+       class="reserva-float" 
+       style="position: fixed; bottom: 20px; right: 20px; background: #3498db; color: white; padding: 15px 20px; border-radius: 30px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3); z-index: 1000; text-decoration: none;">
+        <i class="fas fa-calendar-check"></i>
+        <span style="font-weight: bold;">Reservar</span>
+    </a>
+
+    <script src="script.js"></script>
+    <script src="navegacion.js"></script>
+    
+    <style>
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                bottom: 90px;
+                right: 20px;
+            }
+            .reserva-float {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+        @media (min-width: 769px) {
+            .whatsapp-float, .reserva-float {
+                display: none;
+            }
+        }
+    </style>
+</body>
+</html>

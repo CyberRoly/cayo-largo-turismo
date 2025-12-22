@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours y Experiencias | Paraíso Cayo Largo</title>
+    <meta name="description" content="Descubre todos nuestros tours en Cayo Largo del Sur: snorkeling, tours de playas, catamaranes, pesca y más. Reserva tu aventura.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva-pago.html">Reservar</a></li>
+                <li><a href="confirmacion.html">Confirmación</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero de Tours -->
+    <section class="hero" style="height: 60vh; background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('assets/images/tours-hero.jpg');">
+        <div class="hero-content container">
+            <h1>Nuestros Tours y Experiencias</h1>
+            <p>Elige tu aventura perfecta en el paraíso</p>
+        </div>
+    </section>
+
+    <!-- Tours -->
+    <section class="tours-page container">
+        <h2 class="section-title">Todas las Experiencias</h2>
+        
+        <!-- Filtros -->
+        <div class="tour-categories">
+            <button class="category-btn active" data-filter="all">Todos</button>
+            <button class="category-btn" data-filter="aventura">Aventura</button>
+            <button class="category-btn" data-filter="playa">Playas</button>
+            <button class="category-btn" data-filter="mar">Mar</button>
+            <button class="category-btn" data-filter="relax">Relax</button>
+        </div>
+
+        <!-- Grid de Tours -->
+        <div class="tours-grid">
+            <!-- Tour 1 -->
+            <div class="tour-detail" data-category="aventura" id="snorkeling">
+                <div class="tour-header" style="background-image: url('assets/images/tour1-snorkel.jpg');">
+                    <span class="tour-badge">Más Popular</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Snorkeling en los Arrecifes</h3>
+                    <p>Sumérgete en aguas cristalinas y descubre la vida marina más vibrante del Caribe. Incluye equipo profesional y guía especializado.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 4 horas</span>
+                        <span><i class="fas fa-users"></i> Máx. 8 personas</span>
+                        <span><i class="fas fa-swimmer"></i> Todos los niveles</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Equipo de snorkel completo</li>
+                        <li><i class="fas fa-check"></i> Guía certificado</li>
+                        <li><i class="fas fa-check"></i> Snacks y bebidas</li>
+                        <li><i class="fas fa-check"></i> Fotos submarinas</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$75 USD / persona</div>
+                        <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour 2 -->
+            <div class="tour-detail" data-category="playa" id="playas">
+                <div class="tour-header" style="background-image: url('assets/images/tour2-playas.jpg');">
+                    <span class="tour-badge">Exclusivo</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Tour de Playas Vírgenes</h3>
+                    <p>Accede a playas que solo los locales conocen. Arena blanca, aguas turquesas y privacidad total. Incluye almuerzo criollo.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 6-8 horas</span>
+                        <span><i class="fas fa-users"></i> Privado o pequeños grupos</span>
+                        <span><i class="fas fa-sun"></i> Día completo</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Transporte privado</li>
+                        <li><i class="fas fa-check"></i> Almuerzo típico cubano</li>
+                        <li><i class="fas fa-check"></i> Guía local</li>
+                        <li><i class="fas fa-check"></i> Equipo de playa</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$120 USD / persona</div>
+                        <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour 3 -->
+            <div class="tour-detail" data-category="mar" id="catamaran">
+                <div class="tour-header" style="background-image: url('assets/images/tour3-catamaran.jpg');">
+                    <span class="tour-badge">Romántico</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Puesta de Sol en Catamarán</h3>
+                    <p>Navega al atardecer mientras disfrutas de champagne y canapés. La experiencia más romántica de Cayo Largo.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 3 horas</span>
+                        <span><i class="fas fa-users"></i> Grupos de 10</span>
+                        <span><i class="fas fa-wine-glass-alt"></i> Incluye bebidas</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Paseo en catamarán</li>
+                        <li><i class="fas fa-check"></i> Champagne y canapés</li>
+                        <li><i class="fas fa-check"></i> Música ambiental</li>
+                        <li><i class="fas fa-check"></i> Fotógrafo profesional</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$95 USD / persona</div>
+                        <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour 4 -->
+            <div class="tour-detail" data-category="aventura" id="pesca">
+                <div class="tour-header" style="background-image: url('assets/images/tour4-pesca.jpg');">
+                    <span class="tour-badge">Aventura</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Pesca Deportiva en Alta Mar</h3>
+                    <p>Para los amantes de la pesca. Atrapa marlín, pez vela y otras especies. Incluye equipo profesional y capitán experto.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 5 horas</span>
+                        <span><i class="fas fa-users"></i> Máx. 4 personas</span>
+                        <span><i class="fas fa-fish"></i> Pesca y suelta</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Barco equipado</li>
+                        <li><i class="fas fa-check"></i> Equipo de pesca</li>
+                        <li><i class="fas fa-check"></i> Capitán y marinero</li>
+                        <li><i class="fas fa-check"></i> Licencias incluidas</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$200 USD / grupo</div>
+                        <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour 5 -->
+            <div class="tour-detail" data-category="relax" id="spa">
+                <div class="tour-header" style="background-image: url('assets/images/tour5-spa.jpg');">
+                    <span class="tour-badge">Relax</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Día de Spa en la Playa</h3>
+                    <p>Masajes terapéuticos, tratamientos faciales y yoga al atardecer. Reconecta con la naturaleza y contigo mismo.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 4 horas</span>
+                        <span><i class="fas fa-users"></i> Individual o pareja</span>
+                        <span><i class="fas fa-spa"></i> Terapias naturales</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Masaje de 60 min</li>
+                        <li><i class="fas fa-check"></i> Tratamiento facial</li>
+                        <li><i class="fas fa-check"></i> Sesión de yoga</li>
+                        <li><i class="fas fa-check"></i> Tés y infusiones</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$85 USD / persona</div>
+                       <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tour 6 -->
+            <div class="tour-detail" data-category="aventura" id="buceo">
+                <div class="tour-header" style="background-image: url('assets/images/tour6-buceo.jpg');">
+                    <span class="tour-badge">Certificación</span>
+                </div>
+                <div class="tour-body">
+                    <h3>Buceo con Certificación PADI</h3>
+                    <p>Aprende a bucear o mejora tus habilidades con instructores PADI. Descubre naufragios y arrecifes profundos.</p>
+                    <div class="tour-meta">
+                        <span><i class="fas fa-clock"></i> 2 días</span>
+                        <span><i class="fas fa-users"></i> 1 instructor / 2 alumnos</span>
+                        <span><i class="fas fa-water"></i> Todos los niveles</span>
+                    </div>
+                    <ul class="tour-includes">
+                        <li><i class="fas fa-check"></i> Certificación PADI</li>
+                        <li><i class="fas fa-check"></i> Equipo completo</li>
+                        <li><i class="fas fa-check"></i> Inmersiones guiadas</li>
+                        <li><i class="fas fa-check"></i> Manual y materiales</li>
+                    </ul>
+                    <div class="tour-footer">
+                        <div class="price">$350 USD / persona</div>
+                       <a href="reserva-pago.html?tour=snorkeling" class="btn btn-secondary">Reservar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section" style="margin-top: 5rem;">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3>¿Qué debo llevar a los tours?<i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Protector solar, traje de baño, toalla, gorra, cámara subacuática (opcional) y dinero en efectivo para souvenirs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Hay cancelaciones por mal tiempo?<i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>Sí, por seguridad cancelamos si hay mal tiempo. Ofrecemos reprogramación o reembolso completo.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Se requiere experiencia previa?<i class="fas fa-chevron-down"></i></h3>
+                    <div class="faq-answer">
+                        <p>No, la mayoría de tours son para todos los niveles. Los guías dan instrucciones completas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reservar</a></li>
+                         <li><a href="confirmacion.html">Confirmación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ interactivo
+        document.querySelectorAll('.faq-item h3').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                icon.classList.toggle('fa-chevron-up');
+                icon.classList.toggle('fa-chevron-down');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | Paraíso Cayo Largo</title>
+    <meta name="description" content="Conoce nuestra historia, misión y equipo en Cayo Largo del Sur. Más de 15 años creando experiencias turísticas inolvidables.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        .stat-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        .value-card i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        .testimonials {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), url('assets/images/testimonial-bg.jpg');
+            background-size: cover;
+            color: white;
+            padding: 5rem 0;
+            margin-top: 5rem;
+        }
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .testimonial {
+            padding: 2rem;
+        }
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .client-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .client-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva-pago.html">Reservar</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Nosotros -->
+    <section class="about-hero container">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Nuestra Historia</h1>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Más de 15 años creando experiencias inolvidables en Cayo Largo del Sur</p>
+    </section>
+
+    <!-- Contenido Principal -->
+    <section class="about-page container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Pasado, Presente y Futuro</h2>
+                <p>En <strong>Paraíso Cayo Largo</strong>, nacimos de una simple pero poderosa idea: compartir la belleza única de nuestro paraíso caribeño con el mundo. Lo que comenzó en 2008 como un pequeño proyecto familiar, hoy es la empresa turística líder en Cayo Largo del Sur.</p>
+                <p>Nuestro fundador, Carlos Martínez, creció explorando estas playas y arrecifes. Su pasión por la naturaleza y el deseo de mostrar la auténtica belleza de Cuba se convirtió en nuestra misión.</p>
+                <p>Hoy, con un equipo de más de 20 guías locales certificados, continuamos esa tradición, siempre con el mismo compromiso: experiencias auténticas, sostenibles e inolvidables.</p>
+            </div>
+            <div class="about-image">
+                <img src="assets/images/nosotros-historia.jpg" alt="Nuestro equipo en Cayo Largo">
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">15+</span>
+                <span class="stat-label">Años de Experiencia</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">10,000+</span>
+                <span class="stat-label">Clientes Satisfechos</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">20+</span>
+                <span class="stat-label">Guías Certificados</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">98%</span>
+                <span class="stat-label">Satisfacción del Cliente</span>
+            </div>
+        </div>
+
+        <!-- Misión y Visión -->
+        <div class="mission-section">
+            <h2 class="section-title">Nuestra Misión y Visión</h2>
+            <div class="about-content" style="margin-top: 2rem;">
+                <div class="about-image">
+                    <img src="assets/images/nosotros-mision.jpg" alt="Trabajando por un turismo sostenible">
+                </div>
+                <div class="about-text">
+                    <h3>Misión</h3>
+                    <p>Crear experiencias turísticas auténticas y sostenibles que conecten a nuestros visitantes con la naturaleza única de Cayo Largo del Sur, promoviendo la conservación del medio ambiente y el desarrollo de nuestra comunidad local.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Visión</h3>
+                    <p>Ser reconocidos como el referente en turismo sostenible en Cuba, ampliando nuestro impacto positivo mientras mantenemos la esencia familiar y el amor por nuestro paraíso que nos define.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Valores -->
+        <div class="values-section" style="margin-top: 5rem;">
+            <h2 class="section-title">Nuestros Valores</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Sostenibilidad</h3>
+                    <p>Respetamos y protegemos el medio ambiente en todas nuestras actividades.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Confianza</h3>
+                    <p>Transparencia y honestidad en cada interacción con nuestros clientes.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Pasión</h3>
+                    <p>Amamos lo que hacemos y eso se refleja en cada experiencia.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Comunidad</h3>
+                    <p>Trabajamos con y para nuestra comunidad local.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Equipo -->
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title">Conoce Nuestro Equipo</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="assets/images/team-carlos.jpg" alt="Carlos Martínez">
+                        <h3>Carlos Martínez</h3>
+                        <p>Fundador & Guía Principal</p>
+                        <p>15 años de experiencia. Especialista en ecología marina.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="assets/images/team-maria.jpg" alt="María Rodríguez">
+                        <h3>María Rodríguez</h3>
+                        <p>Directora de Operaciones</p>
+                        <p>Gestión turística y atención al cliente.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="assets/images/team-jose.jpg" alt="José Pérez">
+                        <h3>José Pérez</h3>
+                        <p>Guía de Buceo Certificado</p>
+                        <p>Instructor PADI con más de 500 inmersiones.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="assets/images/team-laura.jpg" alt="Laura González">
+                        <h3>Laura González</h3>
+                        <p>Coordinadora de Tours</p>
+                        <p>Experta en logística y experiencias personalizadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificaciones -->
+        <div class="certifications" style="margin-top: 5rem; text-align: center;">
+            <h2 class="section-title">Certificaciones y Seguridad</h2>
+            <div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 2rem;">
+                <div style="text-align: center;">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: #3498db;"></i>
+                    <h3>Seguridad Certificada</h3>
+                    <p>Todos nuestros guías tienen certificación en primeros auxilios y rescate acuático.</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-award" style="font-size: 3rem; color: #3498db;"></i>
+                    <h3>PADI Gold Palm</h3>
+                    <p>Centro de buceo certificado PADI desde 2010.</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-recycle" style="font-size: 3rem; color: #3498db;"></i>
+                    <h3>Turismo Sostenible</h3>
+                    <p>Certificados por el Ministerio de Turismo de Cuba.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "La mejor experiencia de nuestras vacaciones. Carlos nos mostró lugares que nunca hubiéramos encontrado por nuestra cuenta. ¡Volveremos!"
+                    </div>
+                    <div class="client-info">
+                        <img src="assets/images/cliente1.jpg" alt="Ana García" class="client-photo">
+                        <div>
+                            <h4>Ana García</h4>
+                            <p>Madrid, España</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reservar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

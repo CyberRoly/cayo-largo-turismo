@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Paraíso Cayo Largo</title>
+    <meta name="description" content="Contáctanos para reservar tours, hacer consultas o planificar tu viaje a Cayo Largo del Sur. Estamos aquí para ayudarte.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .contact-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('assets/images/contact-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        .contact-method {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .contact-method:hover {
+            transform: translateY(-5px);
+        }
+        .contact-method i {
+            font-size: 3rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        .office-hours {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 3rem;
+        }
+        .office-hours ul {
+            list-style: none;
+            padding: 0;
+        }
+        .office-hours li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-contact {
+            margin-top: 4rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 1rem;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 1rem;
+            display: none;
+            background: white;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Contacto -->
+    <section class="contact-hero container">
+        <div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Contáctanos</h1>
+            <p style="font-size: 1.2rem;">Estamos aquí para hacer de tu viaje una experiencia inolvidable</p>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact-page container">
+        <div class="contact-container">
+            <!-- Formulario -->
+            <div class="contact-form">
+                <h2 style="margin-bottom: 2rem;">Envíanos un Mensaje</h2>
+                
+                <div id="formMessage" style="display: none; padding: 1rem; margin-bottom: 1rem; border-radius: 5px;"></div>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo *</label>
+                        <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+53 123 456 7890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tour">Tour de Interés</label>
+                        <select id="tour" name="tour">
+                            <option value="">Selecciona un tour</option>
+                            <option value="snorkeling">Snorkeling en Arrecifes</option>
+                            <option value="playas">Tour de Playas Vírgenes</option>
+                            <option value="catamaran">Puesta de Sol en Catamarán</option>
+                            <option value="pesca">Pesca Deportiva</option>
+                            <option value="spa">Día de Spa en la Playa</option>
+                            <option value="buceo">Buceo con Certificación</option>
+                            <option value="personalizado">Tour Personalizado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Fecha Preferida</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="people">Número de Personas</label>
+                        <select id="people" name="people">
+                            <option value="1">1 persona</option>
+                            <option value="2">2 personas</option>
+                            <option value="3">3 personas</option>
+                            <option value="4">4 personas</option>
+                            <option value="5+">5 o más personas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Cuéntanos sobre tus intereses, preguntas o necesidades especiales..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="newsletter" checked> 
+                            Suscribirme al newsletter con ofertas especiales
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">
+                        <span id="submitText">Enviar Mensaje</span>
+                        <span id="loadingText" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Enviando...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Información de Contacto -->
+            <div class="contact-info">
+                <h2 style="color: white; margin-bottom: 2rem;">Información de Contacto</h2>
+                
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Dirección</h3>
+                        <p>Cayo Largo del Sur<br>Archipiélago de los Canarreos<br>Cuba</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-phone"></i>
+                        <h3>Teléfonos</h3>
+                        <p>Reservas: +53 123 456 7890<br>Atención: +53 987 654 3210</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>info@paraisocayolargo.com<br>reservas@paraisocayolargo.com</p>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <i class="fas fa-clock"></i>
+                        <h3>Horario</h3>
+                        <p>Lunes a Domingo<br>7:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="office-hours">
+                    <h3>Horarios de Atención</h3>
+                    <ul>
+                        <li><span>Lunes a Viernes</span> <span>7:00 AM - 9:00 PM</span></li>
+                        <li><span>Sábados</span> <span>7:00 AM - 8:00 PM</span></li>
+                        <li><span>Domingos</span> <span>8:00 AM - 7:00 PM</span></li>
+                        <li><span>Feriados</span> <span>8:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+                
+                <div class="social-links" style="margin-top: 2rem;">
+                    <h3 style="color: white; margin-bottom: 1rem;">Síguenos</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#" style="background: #3b5998;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: #E1306C;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="background: #25D366;"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" style="background: #1DA1F2;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: #FF0000;"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="map-container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Encuéntranos en Cayo Largo</h2>
+            <div style="background: #e9ecef; height: 400px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                    <h3>Mapa Interactivo</h3>
+                    <p>En una implementación real, aquí iría un mapa de Google Maps o similar</p>
+                    <p style="margin-top: 1rem; color: #3498db;">
+                        <i class="fas fa-map-pin"></i> 
+                        Coordenadas: 21.6167° N, 81.5333° W
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Contacto -->
+        <div class="faq-contact">
+            <h2 class="section-title">Preguntas Frecuentes de Contacto</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Cuánto tiempo tardan en responder?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Normalmente respondemos en menos de 24 horas. En temporada alta puede tomar hasta 48 horas.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Aceptan pagos con tarjeta de crédito?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Sí, aceptamos Visa y Mastercard. También aceptamos efectivo (USD, EUR, CUC) y transferencias bancarias.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Necesito reservar con anticipación?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Recomendamos reservar al menos 48 horas antes, especialmente en temporada alta. Algunos tours requieren más anticipación.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Ofrecen recogida en el hotel?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Sí, incluimos transporte desde y hacia tu hotel en Cayo Largo para la mayoría de tours.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    ¿Qué pasa si el clima es malo?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Ofrecemos reprogramación o reembolso completo si cancelamos por mal tiempo.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/531234567890?text=Hola,%20estoy%20interesado%20en%20tours%20en%20Cayo%20Largo" 
+       target="_blank" 
+       class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="active">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reservar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ interactivo
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+                icon.classList.toggle('fa-chevron-up');
+                icon.classList.toggle('fa-chevron-down');
+            });
+        });
+
+        // Formulario de contacto
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+        const submitText = document.getElementById('submitText');
+        const loadingText = document.getElementById('loadingText');
+
+        // Pre-seleccionar tour si viene de parámetro URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const tourParam = urlParams.get('tour');
+        if (tourParam && document.getElementById('tour')) {
+            document.getElementById('tour').value = tourParam;
+        }
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Mostrar estado de carga
+            submitText.style.display = 'none';
+            loadingText.style.display = 'inline';
+            
+            // Aquí normalmente enviarías los datos a un servidor
+            // Simulamos envío con setTimeout
+            setTimeout(() => {
+                // Mostrar mensaje de éxito
+                formMessage.style.display = 'block';
+                formMessage.style.background = '#d4edda';
+                formMessage.style.color = '#155724';
+                formMessage.innerHTML = `
+                    <h4><i class="fas fa-check-circle"></i> ¡Mensaje enviado con éxito!</h4>
+                    <p>Gracias por contactarnos. Te responderemos en menos de 24 horas. También hemos enviado un correo de confirmación.</p>
+                `;
+                
+                // Resetear formulario
+                contactForm.reset();
+                
+                // Restaurar botón
+                submitText.style.display = 'inline';
+                loadingText.style.display = 'none';
+                
+                // Scroll to message
+                formMessage.scrollIntoView({ behavior: 'smooth' });
+                
+                // Ocultar mensaje después de 10 segundos
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 10000);
+                
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

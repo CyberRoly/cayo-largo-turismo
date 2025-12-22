@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva y Pago | Paraíso Cayo Largo</title>
+    <meta name="description" content="Reserva tu tour y paga en un solo proceso. Sistema unificado para tu comodidad.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para el sistema unificado */
+        .unified-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+            counter-reset: step;
+        }
+        
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .progress-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 25%;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active .step-number {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 0 0 5px rgba(52, 152, 219, 0.2);
+        }
+        
+        .progress-step.completed .step-number {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .step-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Layout principal */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 3rem;
+        }
+        
+        .reservation-sidebar {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .sidebar-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .price-breakdown {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .price-breakdown tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .price-breakdown td {
+            padding: 8px 0;
+        }
+        
+        .price-breakdown .total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #e74c3c;
+        }
+        
+        /* Tour cards en paso 1 */
+        .tour-grid-step1 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .tour-card-step {
+            border: 2px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tour-card-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tour-card-step.selected {
+            border-color: #3498db;
+            background: #f0f9ff;
+        }
+        
+        .tour-image-step {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .tour-info-step {
+            padding: 1.5rem;
+        }
+        
+        /* Calendar */
+        .calendar-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .calendar-day {
+            padding: 15px 5px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .calendar-day:hover:not(.disabled):not(.selected) {
+            background: #f0f9ff;
+        }
+        
+        .calendar-day.selected {
+            background: #3498db;
+            color: white;
+        }
+        
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .calendar-day-header {
+            font-weight: bold;
+            color: #666;
+            padding: 10px 5px;
+            text-align: center;
+        }
+        
+        /* Time slots */
+        .time-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 1rem 0;
+        }
+        
+        .time-slot {
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-slot:hover:not(.disabled) {
+            border-color: #3498db;
+        }
+        
+        .time-slot.selected {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        /* Payment methods */
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .payment-method-card {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .payment-method-card.selected {
+            border-color: #3498db;
+            background: #f0f9ff;
+        }
+        
+        .payment-method-card i {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        /* Form sections */
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        /* QR container */
+        .qr-payment-container {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .qr-code-display {
+            max-width: 300px;
+            margin: 1rem auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Bank transfer details */
+        .bank-details-container {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .bank-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .bank-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Navigation buttons */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservation-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .progress-bar {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .progress-bar::before {
+                display: none;
+            }
+            
+            .progress-step {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .step-number {
+                flex-shrink: 0;
+            }
+            
+            .tour-grid-step1 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva-pago.html" class="active">Reserva y Pago</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenido Principal -->
+    <div class="unified-container">
+        <!-- Barra de Progreso -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <div class="step-number">1</div>
+                <span>Tour</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">2</div>
+                <span>Fecha y Hora</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">3</div>
+                <span>Tus Datos</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">4</div>
+                <span>Pago</span>
+            </div>
+        </div>
+        
+        <div class="main-layout">
+            <!-- Contenido Principal -->
+            <main class="main-content">
+                <!-- Paso 1: Selección de Tour -->
+                <div class="step-content active" id="step1">
+                    <div class="form-section">
+                        <h2><i class="fas fa-map-marked-alt"></i> Elige tu Tour</h2>
+                        <p>Selecciona la experiencia que deseas reservar en Cayo Largo</p>
+                        
+                        <div class="tour-grid-step1">
+                            <!-- Tour 1 -->
+                            <div class="tour-card-step" data-tour="snorkeling">
+                                <div class="tour-image-step" style="background-image: url('assets/images/tour-snorkel.jpg');"></div>
+                                <div class="tour-info-step">
+                                    <h3>Snorkeling en Arrecifes</h3>
+                                    <p>Explora la vida marina en aguas cristalinas</p>
+                                    <div style="display: flex; gap: 1rem; margin: 1rem 0; color: #666;">
+                                        <span><i class="fas fa-clock"></i> 4h</span>
+                                        <span><i class="fas fa-users"></i> 8 max</span>
+                                        <span><i class="fas fa-swimmer"></i> Fácil</span>
+                                    </div>
+                                    <div class="price" style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">$75 USD</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tour 2 -->
+                            <div class="tour-card-step" data-tour="playas">
+                                <div class="tour-image-step" style="background-image: url('assets/images/tour-playas.jpg');"></div>
+                                <div class="tour-info-step">
+                                    <h3>Tour de Playas Vírgenes</h3>
+                                    <p>Descubre playas exclusivas y solitarias</p>
+                                    <div style="display: flex; gap: 1rem; margin: 1rem 0; color: #666;">
+                                        <span><i class="fas fa-clock"></i> 6-8h</span>
+                                        <span><i class="fas fa-users"></i> Privado</span>
+                                        <span><i class="fas fa-utensils"></i> Almuerzo</span>
+                                    </div>
+                                    <div class="price" style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">$120 USD</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tour 3 -->
+                            <div class="tour-card-step" data-tour="catamaran">
+                                <div class="tour-image-step" style="background-image: url('assets/images/tour-catamaran.jpg');"></div>
+                                <div class="tour-info-step">
+                                    <h3>Puesta de Sol en Catamarán</h3>
+                                    <p>Atardecer romántico con champagne</p>
+                                    <div style="display: flex; gap: 1rem; margin: 1rem 0; color: #666;">
+                                        <span><i class="fas fa-clock"></i> 3h</span>
+                                        <span><i class="fas fa-users"></i> 10 max</span>
+                                        <span><i class="fas fa-wine-glass-alt"></i> Bebidas</span>
+                                    </div>
+                                    <div class="price" style="font-size: 1.5rem; color: #e74c3c; font-weight: bold;">$95 USD</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <div></div>
+                        <button class="btn" onclick="nextStep()">Siguiente <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Paso 2: Fecha y Hora -->
+                <div class="step-content" id="step2">
+                    <div class="form-section">
+                        <h2><i class="fas fa-calendar-alt"></i> Selecciona Fecha y Hora</h2>
+                        <p>Elige cuándo quieres vivir tu aventura</p>
+                        
+                        <!-- Calendario -->
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button class="btn btn-secondary" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                                <h3 id="currentMonth">Marzo 2024</h3>
+                                <button class="btn btn-secondary" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                <!-- Días generados por JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Horarios -->
+                        <div style="margin-top: 2rem;">
+                            <h3>Horarios Disponibles</h3>
+                            <div class="time-slots-container" id="timeSlots">
+                                <!-- Horarios generados por JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <!-- Número de Personas -->
+                        <div style="margin-top: 2rem;">
+                            <h3>Número de Personas</h3>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                                <button class="btn btn-secondary" onclick="changePeople(-1)"><i class="fas fa-minus"></i></button>
+                                <span id="peopleCount" style="font-size: 1.5rem; font-weight: bold; min-width: 50px; text-align: center;">1</span>
+                                <button class="btn btn-secondary" onclick="changePeople(1)"><i class="fas fa-plus"></i></button>
+                                <span style="margin-left: 1rem; color: #666;">persona(s)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button class="btn" onclick="nextStep()">Siguiente <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Paso 3: Datos Personales -->
+                <div class="step-content" id="step3">
+                    <div class="form-section">
+                        <h2><i class="fas fa-user"></i> Tus Datos</h2>
+                        <p>Información necesaria para la reserva</p>
+                        
+                        <form id="personalDataForm">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div class="form-group">
+                                    <label for="firstName">Nombre *</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Apellido *</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Teléfono *</label>
+                                    <input type="tel" id="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="country">País *</label>
+                                <select id="country" required>
+                                    <option value="">Selecciona tu país</option>
+                                    <option value="CU">Cuba</option>
+                                    <option value="US">Estados Unidos</option>
+                                    <option value="CA">Canadá</option>
+                                    <option value="ES">España</option>
+                                    <option value="MX">México</option>
+                                    <option value="AR">Argentina</option>
+                                    <option value="CO">Colombia</option>
+                                    <option value="OT">Otro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hotel">Hotel en Cayo Largo *</label>
+                                <input type="text" id="hotel" required placeholder="Ej: Sol Cayo Largo, Iberostar, etc.">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialRequests">Peticiones Especiales (opcional)</label>
+                                <textarea id="specialRequests" rows="3" placeholder="Alergias, necesidades especiales, preferencias..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button class="btn" onclick="nextStep()">Siguiente <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Paso 4: Pago -->
+                <div class="step-content" id="step4">
+                    <div class="form-section">
+                        <h2><i class="fas fa-credit-card"></i> Método de Pago</h2>
+                        <p>Selecciona cómo deseas pagar tu reserva</p>
+                        
+                        <!-- Métodos de Pago -->
+                        <div class="payment-methods-grid">
+                            <div class="payment-method-card" data-method="transferencia">
+                                <i class="fas fa-university"></i>
+                                <h3>Transferencia</h3>
+                                <p>Bancaria o Western Union</p>
+                            </div>
+                            
+                            <div class="payment-method-card" data-method="qr">
+                                <i class="fas fa-qrcode"></i>
+                                <h3>Código QR</h3>
+                                <p>Pago con móvil</p>
+                            </div>
+                            
+                            <div class="payment-method-card" data-method="efectivo">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <h3>Efectivo</h3>
+                                <p>Paga al llegar</p>
+                            </div>
+                            
+                            <div class="payment-method-card" data-method="tarjeta">
+                                <i class="fas fa-credit-card"></i>
+                                <h3>Tarjeta</h3>
+                                <p>Visa/Mastercard</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Detalles según método -->
+                        <div id="paymentDetails">
+                            <!-- Se llena dinámicamente según método -->
+                        </div>
+                        
+                        <!-- Términos y Condiciones -->
+                        <div style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px;">
+                            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="terms" required style="margin-top: 5px;">
+                                <span>
+                                    Acepto los <a href="#" style="color: #3498db;">términos y condiciones</a> y la 
+                                    <a href="#" style="color: #3498db;">política de privacidad</a>. *
+                                    Confirmo que toda la información proporcionada es correcta.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                        <button class="btn" onclick="processPayment()" id="processPaymentBtn">
+                            <i class="fas fa-lock"></i> Completar Reserva y Pago
+                        </button>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Sidebar con Resumen -->
+            <aside class="reservation-sidebar">
+                <div class="sidebar-section">
+                    <h3 style="margin-bottom: 1rem;">Resumen de Reserva</h3>
+                    <div id="selectedTourInfo">
+                        <p style="color: #666; font-style: italic;">Selecciona un tour para ver detalles</p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 style="margin-bottom: 1rem;">Fecha y Hora</h3>
+                    <div id="selectedDateTime">
+                        <p style="color: #666; font-style: italic;">Selecciona fecha y hora</p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 style="margin-bottom: 1rem;">Desglose de Pago</h3>
+                    <table class="price-breakdown">
+                        <tr>
+                            <td>Tour x <span id="summaryPeople">1</span></td>
+                            <td id="summaryUnitPrice">$0 USD</td>
+                        </tr>
+                        <tr>
+                            <td>Impuestos</td>
+                            <td>$0 USD</td>
+                        </tr>
+                        <tr>
+                            <td>Comisiones</td>
+                            <td>$0 USD</td>
+                        </tr>
+                        <tr style="border-top: 2px solid #ddd;">
+                            <td class="total">Total</td>
+                            <td class="total" id="summaryTotal">$0 USD</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 style="margin-bottom: 1rem;">Método de Pago</h3>
+                    <div id="selectedPaymentMethod">
+                        <p style="color: #666; font-style: italic;">Selecciona método de pago</p>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <div style="display: flex; align-items: center; gap: 10px; color: #666;">
+                        <i class="fas fa-shield-alt" style="color: #2ecc71;"></i>
+                        <span>Pago 100% seguro</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; color: #666; margin-top: 10px;">
+                        <i class="fas fa-lock" style="color: #3498db;"></i>
+                        <span>Datos encriptados</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- Overlay de carga -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div style="text-align: center;">
+            <h3>Procesando tu reserva...</h3>
+            <p>Esto puede tomar unos segundos. Por favor, no cierres esta página.</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva-pago.html">Reserva y Pago</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+    <script src="reserva-unificada.js"></script>
+    <!-- <script src="formspree-config.js"></script> -->
+    <script src="formspree-fixed.js"></script>
+</body>
+</html>

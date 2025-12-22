@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada | Paraíso Cayo Largo</title>
+    <meta name="description" content="Confirmación de reserva en Cayo Largo del Sur. Detalles de tu tour y próximos pasos.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .confirmation-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .confirmation-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .confirmation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.3);
+        }
+        
+        .reservation-details {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: left;
+            border-left: 4px solid #3498db;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .reservation-id {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .payment-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        
+        .payment-status.paid {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .payment-status.pending {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .whatsapp-button {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            color: white;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .email-confirmation {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border: 1px solid #d1ecf1;
+        }
+        
+        .next-steps {
+            background: #fff8e1;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .next-steps ol {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .next-steps li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+        
+        .download-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #2c3e50;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            margin: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        @media print {
+            .confirmation-container {
+                padding: 0;
+                background: white;
+            }
+            
+            .confirmation-card {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            
+            .actions, .whatsapp-button, .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">
+                <i class="fas fa-umbrella-beach"></i>
+                <span>Paraíso Cayo Largo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="reserva.html">Reservar</a></li>
+                <li><a href="pagos.html">Pagos</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Confirmación -->
+    <section class="confirmation-container">
+        <div class="confirmation-card">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <h1>¡Reserva Confirmada!</h1>
+            <p style="color: #666; margin-bottom: 1.5rem;">Tu aventura en Cayo Largo está asegurada. Te hemos enviado un correo de confirmación con todos los detalles.</p>
+            
+            <div class="reservation-id" id="reservationId">CL12345678</div>
+            
+            <!-- Estado del Pago -->
+            <div id="paymentStatusContainer">
+                <div class="payment-status pending" id="paymentStatus">
+                    <i class="fas fa-clock"></i> Pago Pendiente
+                </div>
+                <p id="paymentMessage" style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                    Completa el pago para finalizar tu reserva
+                </p>
+            </div>
+            
+            <div class="email-confirmation">
+                <i class="fas fa-envelope" style="font-size: 2rem; color: #3498db; margin-bottom: 1rem;"></i>
+                <h3>Revisa tu correo</h3>
+                <p>Hemos enviado la confirmación a: <strong id="clientEmail">cliente@email.com</strong></p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
+                    <i class="fas fa-info-circle"></i> Si no lo encuentras, revisa la carpeta de spam.
+                </p>
+            </div>
+            
+            <!-- Detalles de la Reserva -->
+            <div class="reservation-details">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: #2c3e50;">
+                    <i class="fas fa-info-circle"></i> Detalles de tu Reserva
+                </h3>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Tour:</span>
+                    <span class="detail-value" id="detailTour">Snorkeling en Arrecifes</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Fecha:</span>
+                    <span class="detail-value" id="detailDate">15/03/2024</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Hora:</span>
+                    <span class="detail-value" id="detailTime">09:00 AM</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Punto de Encuentro:</span>
+                    <span class="detail-value" id="detailMeeting">Hotel Sol Cayo Largo (lobby)</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Personas:</span>
+                    <span class="detail-value" id="detailPeople">2 personas</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Duración:</span>
+                    <span class="detail-value" id="detailDuration">4 horas</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Total:</span>
+                    <span class="detail-value" id="detailTotal">$150 USD</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Método de Pago:</span>
+                    <span class="detail-value" id="detailPayment">Efectivo al llegar</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Guía Asignado:</span>
+                    <span class="detail-value" id="detailGuide">Carlos Martínez</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Teléfono del Guía:</span>
+                    <span class="detail-value" id="detailGuidePhone">+53 123 456 7890</span>
+                </div>
+            </div>
+            
+            <!-- Próximos Pasos -->
+            <div class="next-steps">
+                <h3><i class="fas fa-list-ol"></i> ¿Qué sigue?</h3>
+                <ol>
+                    <li><strong>Presenta tu ID de reserva</strong> al llegar al punto de encuentro</li>
+                    <li><strong>Llega 15 minutos antes</strong> de la hora acordada</li>
+                    <li><strong>Trae</strong> protector solar, toalla, traje de baño y cámara</li>
+                    <li><strong>Contacta a tu guía</strong> si tienes alguna duda</li>
+                    <li><strong>Disfruta</strong> de tu experiencia en el paraíso</li>
+                </ol>
+            </div>
+            
+            <!-- Sección de Descarga -->
+            <div class="download-section">
+                <h3><i class="fas fa-download"></i> Descarga tu confirmación</h3>
+                <p style="color: #666; margin-bottom: 1rem;">Guarda una copia de tu reserva para presentarla el día del tour.</p>
+                <div>
+                    <a href="#" class="download-btn" onclick="imprimirConfirmacion()">
+                        <i class="fas fa-print"></i> Imprimir
+                    </a>
+                    <a href="#" class="download-btn" onclick="descargarPDF()">
+                        <i class="fas fa-file-pdf"></i> Descargar PDF
+                    </a>
+                    <a href="#" class="download-btn" onclick="guardarDigital()">
+                        <i class="fas fa-mobile-alt"></i> Guardar en móvil
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Alertas Importantes -->
+            <div class="alert-info">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Política de Cancelación:</strong> Cancelaciones con 48 horas de anticipación para reembolso completo.
+                    En caso de mal tiempo, ofrecemos reprogramación.
+                </div>
+            </div>
+            
+            <!-- Botones de Acción -->
+            <div class="actions">
+                <a href="#" id="whatsappLink" class="whatsapp-button" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                </a>
+                
+                <a href="pagos.html" id="pagoLink" class="btn btn-secondary">
+                    <i class="fas fa-credit-card"></i> Completar Pago
+                </a>
+                
+                <a href="reserva.html" class="btn">
+                    <i class="fas fa-plus"></i> Hacer Otra Reserva
+                </a>
+            </div>
+            
+            <!-- Información de Contacto -->
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                <p style="color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> 
+                    ¿Necesitas ayuda? Llámanos al <strong>+53 123 456 7890</strong> o escribe a 
+                    <strong>info@paraisocayolargo.com</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Paraíso Cayo Largo</h3>
+                    <p>Tu puerta de entrada a las mejores experiencias en Cayo Largo del Sur, Cuba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="galeria.html">Galería</a></li>
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="reserva.html">Reservar</a></li>
+                        <li><a href="pagos.html">Pagos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Cayo Largo del Sur, Cuba</li>
+                        <li><i class="fas fa-phone"></i> +53 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@paraisocayolargo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Paraíso Turismo - Cayo Largo del Sur. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="navegacion.js"></script>
+    
+    
+    <script>
+    // confirmacion.html - VERSIÓN CORREGIDA Y FUNCIONAL
+    
+    console.log('✅ Página de confirmación cargada');
+    
+    // Obtener ID de la URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const reservationId = urlParams.get('id');
+    
+    console.log('🔍 Buscando reserva con ID:', reservationId);
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 Iniciando búsqueda de reserva...');
+        
+        // Buscar reserva de 4 formas diferentes
+        let foundReservation = null;
+        
+        // 1. Buscar por ID específico
+        if (reservationId) {
+            console.log('1️⃣ Buscando por ID específico...');
+            foundReservation = findReservationById(reservationId);
+        }
+        
+        // 2. Buscar última reserva
+        if (!foundReservation) {
+            console.log('2️⃣ Buscando última reserva...');
+            foundReservation = getLastReservation();
+        }
+        
+        // 3. Buscar en array de reservas
+        if (!foundReservation) {
+            console.log('3️⃣ Buscando en array de reservas...');
+            foundReservation = getLatestReservationFromArray();
+        }
+        
+        // 4. Buscar estado actual
+        if (!foundReservation) {
+            console.log('4️⃣ Buscando estado actual...');
+            foundReservation = getCurrentReservationState();
+        }
+        
+        // Mostrar resultados
+        if (foundReservation) {
+            console.log('🎉 RESERVA ENCONTRADA:', foundReservation);
+            displayReservation(foundReservation);
+        } else {
+            console.log('❌ NO SE ENCONTRÓ NINGUNA RESERVA');
+            showNotFoundMessage();
+        }
+        
+        // Depuración
+        debugStorage();
+    });
+    
+    // FUNCIONES DE BÚSQUEDA
+    function findReservationById(id) {
+        try {
+            // Buscar por ID individual
+            const reservation = localStorage.getItem(`reservation_${id}`);
+            if (reservation) {
+                console.log('✅ Encontrada por ID individual');
+                return JSON.parse(reservation);
+            }
+            
+            // Buscar en array
+            const allReservations = JSON.parse(localStorage.getItem('allReservations')) || [];
+            const found = allReservations.find(r => r.id === id);
+            if (found) {
+                console.log('✅ Encontrada en array por ID');
+                return found;
+            }
+            
+        } catch (error) {
+            console.warn('⚠️ Error buscando por ID:', error);
+        }
+        
+        return null;
+    }
+    
+    function getLastReservation() {
+        try {
+            const lastReservation = localStorage.getItem('lastReservation');
+            if (lastReservation) {
+                console.log('✅ Última reserva encontrada');
+                return JSON.parse(lastReservation);
+            }
+        } catch (error) {
+            console.warn('⚠️ Error obteniendo última reserva:', error);
+        }
+        
+        return null;
+    }
+    
+    function getLatestReservationFromArray() {
+        try {
+            const allReservations = JSON.parse(localStorage.getItem('allReservations')) || [];
+            if (allReservations.length > 0) {
+                console.log('✅ Última del array encontrada');
+                return allReservations[allReservations.length - 1];
+            }
+        } catch (error) {
+            console.warn('⚠️ Error obteniendo del array:', error);
+        }
+        
+        return null;
+    }
+    
+    function getCurrentReservationState() {
+        try {
+            const currentState = localStorage.getItem('currentReservationState');
+            if (currentState) {
+                console.log('✅ Estado actual encontrado');
+                const parsed = JSON.parse(currentState);
+                // Solo retornar si tiene datos básicos
+                if (parsed.tour || parsed.id) {
+                    return parsed;
+                }
+            }
+        } catch (error) {
+            console.warn('⚠️ Error obteniendo estado actual:', error);
+        }
+        
+        return null;
+    }
+    
+    // MOSTRAR RESERVA
+    function displayReservation(reserva) {
+        console.log('🎨 Mostrando reserva en pantalla...');
+        
+        // ID de reserva
+        document.getElementById('reservationId').textContent = reserva.id || 'CL' + Date.now().toString().slice(-8);
+        
+        // Email del cliente
+        if (reserva.customer?.email) {
+            document.getElementById('clientEmail').textContent = reserva.customer.email;
+        }
+        
+        // Detalles del tour
+        if (reserva.tour) {
+            document.getElementById('detailTour').textContent = reserva.tour.title;
+            document.getElementById('detailDuration').textContent = reserva.tour.duration || '4 horas';
+        }
+        
+        // Fecha y hora
+        if (reserva.date) {
+            const date = new Date(reserva.date);
+            document.getElementById('detailDate').textContent = date.toLocaleDateString('es-ES', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+        
+        if (reserva.time) {
+            document.getElementById('detailTime').textContent = reserva.time;
+        }
+        
+        // Personas
+        document.getElementById('detailPeople').textContent = `${reserva.people || 1} persona${(reserva.people || 1) > 1 ? 's' : ''}`;
+        
+        // Total
+        if (reserva.tour) {
+            const total = reserva.tour.price * (reserva.people || 1);
+            document.getElementById('detailTotal').textContent = `$${total} USD`;
+        }
+        
+        // Método de pago
+        if (reserva.payment) {
+            const methods = {
+                transferencia: 'Transferencia Bancaria',
+                qr: 'Pago con QR',
+                efectivo: 'Efectivo al llegar',
+                tarjeta: 'Tarjeta de Crédito'
+            };
+            document.getElementById('detailPayment').textContent = methods[reserva.payment] || 'Por definir';
+        }
+        
+        // Actualizar enlace de WhatsApp
+        const whatsappButton = document.getElementById('whatsappLink');
+        if (whatsappButton && reserva.tour) {
+            const message = `Hola, tengo la reserva ${reserva.id || ''} para ${reserva.tour.title}.`;
+            whatsappButton.href = `https://wa.me/531234567890?text=${encodeURIComponent(message)}`;
+        }
+        
+        // Estado del pago
+        updatePaymentStatus(reserva);
+        
+        console.log('✅ Reserva mostrada correctamente');
+    }
+    
+    function updatePaymentStatus(reserva) {
+        const statusElement = document.getElementById('paymentStatus');
+        const messageElement = document.getElementById('paymentMessage');
+        const pagoLink = document.getElementById('pagoLink');
+        
+        if (reserva.payment) {
+            // Si tiene método de pago, está confirmado
+            statusElement.className = 'payment-status paid';
+            statusElement.innerHTML = '<i class="fas fa-check-circle"></i> Pago Confirmado';
+            messageElement.textContent = 'Tu reserva está completamente confirmada.';
+            
+            if (pagoLink) {
+                pagoLink.style.display = 'none';
+            }
+            
+            // Mostrar instrucciones si es transferencia o QR
+            if (reserva.payment === 'transferencia' || reserva.payment === 'qr') {
+                showPaymentInstructions(reserva.payment);
+            }
+        } else {
+            // Pago pendiente
+            statusElement.className = 'payment-status pending';
+            statusElement.innerHTML = '<i class="fas fa-clock"></i> Pago Pendiente';
+            messageElement.textContent = 'Completa el pago para finalizar tu reserva.';
+            
+            if (pagoLink && reserva.tour) {
+                const total = reserva.tour.price * (reserva.people || 1);
+                pagoLink.href = `reserva-pago.html?reserva=${reserva.id}&monto=${total}`;
+                pagoLink.style.display = 'inline-block';
+            }
+        }
+    }
+    
+    function showPaymentInstructions(method) {
+        const instructions = document.createElement('div');
+        instructions.className = 'alert-info';
+        instructions.style.marginTop = '1rem';
+        
+        if (method === 'transferencia') {
+            instructions.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Instrucciones para transferencia:</strong><br>
+                    • Realiza la transferencia por el monto exacto<br>
+                    • Usa el ID de reserva como referencia<br>
+                    • Envía el comprobante por WhatsApp<br>
+                    • Recibirás confirmación en menos de 24 horas
+                </div>
+            `;
+        } else if (method === 'qr') {
+            instructions.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Instrucciones para pago QR:</strong><br>
+                    • Abre la app de tu banco en el móvil<br>
+                    • Escanea el código QR desde la app<br>
+                    • Confirma el monto y completa el pago<br>
+                    • Toma captura del comprobante
+                </div>
+            `;
+        }
+        
+        document.querySelector('.reservation-details').appendChild(instructions);
+    }
+    
+    function showNotFoundMessage() {
+        document.querySelector('.confirmation-card').innerHTML = `
+            <div style="text-align: center; padding: 2rem;">
+                <div style="width: 100px; height: 100px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; font-size: 3rem; color: white;">
+                    <i class="fas fa-exclamation"></i>
+                </div>
+                <h2>Reserva no encontrada</h2>
+                <p>No pudimos encontrar los detalles de tu reserva en este dispositivo.</p>
+                
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin: 2rem 0; text-align: left;">
+                    <h4>Posibles causas:</h4>
+                    <ul style="padding-left: 1.5rem;">
+                        <li>Estás en un dispositivo diferente</li>
+                        <li>Se limpió el historial del navegador</li>
+                        <li>La reserva se hizo en una pestaña privada</li>
+                        <li>Hubo un error técnico</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                    <a href="reserva-pago.html" class="btn" style="background: #3498db;">
+                        <i class="fas fa-calendar-plus"></i> Hacer Nueva Reserva
+                    </a>
+                    <a href="contacto.html" class="btn" style="background: #2c3e50;">
+                        <i class="fas fa-headset"></i> Contactar Soporte
+                    </a>
+                </div>
+                
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                    <p style="color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> 
+                        Si tienes el ID de reserva, contáctanos por WhatsApp para verificar.
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+    
+    function debugStorage() {
+        console.log('🔍 DEPURACIÓN - localStorage:');
+        console.log('- currentReservationState:', localStorage.getItem('currentReservationState'));
+        console.log('- lastReservation:', localStorage.getItem('lastReservation'));
+        console.log('- allReservations:', JSON.parse(localStorage.getItem('allReservations') || '[]').length, 'reservas');
+        
+        // Mostrar todas las keys
+        console.log('- Todas las keys:', Object.keys(localStorage));
+    }
+    
+    // Funciones auxiliares (mantener las que ya tienes)
+    window.imprimirConfirmacion = function() {
+        window.print();
+    };
+    
+    window.descargarPDF = function() {
+        alert('PDF generado (simulación). En producción, se generaría un PDF real.');
+    };
+    
+    window.guardarDigital = function() {
+        const reservaId = document.getElementById('reservationId').textContent;
+        localStorage.setItem('reserva_guardada_' + reservaId, 'true');
+        alert('Reserva guardada en este dispositivo.');
+    };
+    
+    // Auto-depuración
+    setTimeout(debugStorage, 1000);
+</script>
